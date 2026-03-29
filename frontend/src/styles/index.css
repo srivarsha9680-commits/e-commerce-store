@@ -1,0 +1,16 @@
+/* E-Commerce App - Main CSS Entry Point */
+
+/* Global Styles */
+@import './globals.css';
+
+/* Layout Styles */
+@import './header.css';
+@import './footer.css';
+
+/* Page Styles */
+@import './home.css';
+@import './cart.css';
+@import './checkout.css';
+
+/* Component Styles */
+@import './products.css';

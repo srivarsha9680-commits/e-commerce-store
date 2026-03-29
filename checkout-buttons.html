@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Checkout Buttons</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #f8fafc;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #111827;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 3rem;
+            margin-bottom: 40px;
+        }
+
+        .checkout-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .checkout-form h2 {
+            margin-bottom: 2rem;
+            color: #111827;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        fieldset {
+            border: 2px solid #e5e7eb;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+        }
+
+        fieldset:focus-within {
+            border-color: #6366f1;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        legend {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #111827;
+            padding: 0 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: white;
+            margin-left: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .order-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-summary h3 {
+            margin-bottom: 1.5rem;
+            color: #111827;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #6366f1;
+            padding-bottom: 1rem;
+        }
+
+        .order-items {
+            margin-bottom: 2rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .order-total {
+            border-top: 2px solid #e5e7eb;
+            padding-top: 1rem;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: #6b7280;
+        }
+
+        .summary-line.final {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #6366f1;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem 2rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            pointer-events: auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #fecaca;
+            margin-bottom: 2rem;
+        }
+
+        .demo-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+
+        .demo-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #111827;
+        }
+
+        .demo-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .demo-btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>E-Commerce Checkout Buttons Demo</h1>
+
+        <div class="checkout-layout">
+            <form class="checkout-form" onsubmit="handleSubmit(event)">
+                <h2>Checkout</h2>
+
+                <fieldset>
+                    <legend>Billing Information</legend>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" class="form-control" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" class="form-control" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" class="form-control" placeholder="123 Main St" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" class="form-control" placeholder="New York" required>
+                        </div>
+                        <div class="form-group">
+                            <label>State</label>
+                            <input type="text" class="form-control" placeholder="NY" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Zip Code</label>
+                            <input type="text" class="form-control" placeholder="10001" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Payment Information</legend>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" class="form-control" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" class="form-control" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" class="form-control" placeholder="123" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div id="error-message" class="error-message" style="display: none;"></div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    Complete Order - $670.96
+                </button>
+            </form>
+
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div class="order-items">
+                    <div class="order-item">
+                        <span>AI-Powered Noise-Cancelling Headphones x 1</span>
+                        <span>$149.99</span>
+                    </div>
+                    <div class="order-item">
+                        <span>Smart Health Watch Pro x 2</span>
+                        <span>$459.98</span>
+                    </div>
+                </div>
+                <div class="order-total">
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span>$609.97</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Tax:</span>
+                        <span>$60.99</span>
+                    </div>
+                    <div class="summary-line final">
+                        <span>Total:</span>
+                        <span>$670.96</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Checkout Button Functionality Tests</h2>
+            <div class="demo-buttons">
+                <button class="demo-btn submit-btn" onclick="completeOrder()" style="width: 100%; grid-column: 1 / -1;">
+                    Complete Order - $670.96
+                </button>
+                <button class="demo-btn" style="background: #f8fafc; color: #111827; border: 2px solid #e5e7eb;"
+                    onclick="alert('Returning to cart...')">
+                    Back to Cart
+                </button>
+                <button class="demo-btn" style="background: #10b981; color: white;"
+                    onclick="alert('Applying coupon...')">
+                    Apply Coupon
+                </button>
+                <button class="demo-btn" style="background: #f59e0b; color: white;"
+                    onclick="alert('Adding gift options...')">
+                    Add Gift Options
+                </button>
+                <button class="demo-btn" style="background: #6366f1; color: white;"
+                    onclick="alert('Processing payment...')" disabled id="processing-btn">
+                    Processing...
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            completeOrder();
+        }
+
+        function completeOrder() {
+            const submitBtn = document.getElementById('submit-btn');
+            const errorDiv = document.getElementById('error-message');
+
+            // Show processing state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing...';
+            errorDiv.style.display = 'none';
+
+            // Simulate processing
+            setTimeout(() => {
+                // Simulate success
+                alert('Order completed successfully!');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Complete Order - $670.96';
+            }, 2000);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>
